@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    .top-section {
+      height: 150px;          /* Adjust height as needed */
+      background-color: #3366CC; /* dark blue background */
+      color: white;           /* Text color */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;}
+ </style>
+
+
+</head>
+<body>
+  <div class="top-section" font="Arial:"><h1>
+    MajorMatch 
+  </h1></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Major Suggestion</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 2rem auto; }
+    label { display: block; margin-top: 1rem; }
+    input[type="text"], input[type="number"] { width: 100%; padding: 0.5rem; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+    .hidden { display: none; }
+    .result { margin-top: 2rem; padding: 1rem; background: #f0f0f0; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1><b><u>Student Info</b></U></h1>
+  <div id="step1">
+    <label>
+      Name:
+      <input type="text" id="name" required />
+    </label>
+    <label>
+      Age:
+      <input type="number" id="age" min="1" max="120" required />
+    </label>
+    <label>
+      Class:
+      <input type="text" id="class" required />
+    </label>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <h2>Enter Your Grades</h2>
+    <label>Math: <input type="number" id="math" min="0" max="100" required />
+    </label>
+    <label>English: <input type="number" id="eng" min="0" max="100" required />
+    </label>
+    <label>Biology: <input type="number" id="bio" min="0" max="100" required />
+    </label>
+    <label>Physics: <input type="number" id="phy" min="0" max="100" required />
+    </label>
+    <label>Psychology: <input type="number" id="psych" min="0"max="100"required/>
+    </label>
+    <label>Second Language: <input type="number" id="secondLang" min="0"max="100"    required/>
+    </label>
+    <label>Economics: <input type="number" id="eco" min="0" max="100" required/>
+    </label>
+    <label>Chemistry: <input type="number" id="chem" min="0" max="100" required /></label>
+    <button id="submitGradesBtn">Submit Grades</button>
+  </div>
+
+  <div id="result" class="result hidden"></div>
+
+  <script>
+    let studentName = "";
+
+   document.getElementById('nextBtn').addEventListener('click', () => {
+      const nameInput = document.getElementById('name').value.trim();
+      const ageInput = document.getElementById('age').value.trim();
+      const classInput = document.getElementById('class').value.trim();
+
+
+      if (!nameInput || !ageInput || !classInput) {
+        alert("Please fill all personal info fields.");
+        return;
+      }
+
+      studentName = nameInput;
+
+      // Hide step 1, show step 2
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+    });
+
+    document.getElementById('submitGradesBtn').addEventListener('click', () => {
+      // Get grades and parse as numbers
+      const math = Number(document.getElementById('math').value);
+      const eng = Number(document.getElementById('eng').value);
+      const bio = Number(document.getElementById('bio').value);
+      const phy = Number(document.getElementById('phy').value);
+      const psych = Number(document.getElementById('psych').value);
+      const secondLang = Number(document.getElementById('secondLang').value);
+      const eco = Number(document.getElementById('eco').value);
+      const chem = Number(document.getElementById('chem').value);
+
+      // Check all grades are filled and valid
+      const grades = [math, eng, bio, phy, psych, secondLang, eco, chem];
+      if (grades.some(g => isNaN(g) || g < 0 || g > 100)) {
+        alert("Please enter valid grades between 0 and 100 for all subjects.");
+        return;
+      }
+
+      // Check majors criteria
+      let suggestedMajors = [];
+
+      if (phy > 78 && math > 78) suggestedMajors.push("Engineering");
+      if (bio > 78 && chem > 78) suggestedMajors.push("Medics");
+      if (eng > 78 && eco > 78) suggestedMajors.push("Law");
+      if (eco > 78 && math > 78) suggestedMajors.push("Business");
+      if (math > 78 && eng > 78) suggestedMajors.push("Design and Fine Arts");
+      if (psych > 78 && eng > 78) suggestedMajors.push("Psychology");
+
+      // Show result
+      const resultDiv = document.getElementById('result');
+      resultDiv.classList.remove('hidden');
+
+      if (suggestedMajors.length === 0) {
+        resultDiv.innerHTML = `<p>Sorry, ${studentName}, your grades do not strongly suggest a specific major based on the criteria.</p>`;
+      } else {
+        resultDiv.innerHTML = `<p>Hi <strong>${studentName}</strong>, based on your grades, we suggest the following major(s):</p><ul>${suggestedMajors.map(m => `<li>${m}</li>`).join('')}</ul>`;
+      }
+
+      // Hide step 2 to avoid re-submission
+      document.getElementById('step2').classList.add('hidden');
+    });
+  </script>
+<body style="background-color: lightblue;">
+<a href="file:///Users/user/Library/Mobile%20Documents/com~apple~TextEdit/Documents/Hackathon%202025.html">
+<p style="text-align: center;"><img src="https://www.thedataschool.co.uk/content/images/2023/06/information-button.png" lenght="25" width="25"></p>
+</a>
+
+</body>
+</html>
